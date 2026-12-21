@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
   <title>Account &amp; Data Deletion — Podium</title>
   <meta name="description" content="How to permanently delete your Podium (lk.podium.mobile) account and all associated data in-app or from the web.">
   <link rel="stylesheet" href="styles.css">
@@ -17,7 +19,7 @@
       </div>
       <div>
         <h1 class="brand-title">Account &amp; Data Deletion</h1>
-        <p class="subtitle">Podium (<code>lk.podium.mobile</code>) · Insomnia Core</p>
+        <p class="subtitle">Podium (<code>lk.podium.mobile</code>) &middot; Insomnia Core</p>
       </div>
     </header>
 
@@ -55,7 +57,7 @@
       <form id="deletion-form">
         <div class="form-group">
           <label for="email">Email address linked to your Podium account</label>
-          <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+          <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" inputmode="email">
         </div>
 
         <div class="form-group">
@@ -97,42 +99,44 @@
 
     <section class="card">
       <h2>What Data Is Deleted vs. Retained</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Action on Deletion</th>
-            <th>Timeline</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Firebase Authentication account</strong> (UID, email, display name, Google/GitHub sign-in link)</td>
-            <td>Permanently deleted</td>
-            <td>Immediate (in-app) / within 7 business days (web request)</td>
-          </tr>
-          <tr>
-            <td><strong>Cloud Firestore profile</strong> (<code>users/{uid}</code>: name, email, optional university/school)</td>
-            <td>Permanently deleted</td>
-            <td>Immediate (in-app) / within 7 business days (web request)</td>
-          </tr>
-          <tr>
-            <td><strong>Saved competitions &amp; tracking statuses</strong> (<code>users/{uid}/saved/*</code>)</td>
-            <td>Permanently deleted</td>
-            <td>Immediate (in-app) / within 7 business days (web request)</td>
-          </tr>
-          <tr>
-            <td><strong>Local device data</strong> (saved reminders, preferences, offline cache)</td>
-            <td>Cleared on in-app deletion or when you uninstall Podium</td>
-            <td>Immediate</td>
-          </tr>
-          <tr>
-            <td><strong>Retained personal data</strong></td>
-            <td><strong>None.</strong> No personal account or profile data is retained after deletion.</td>
-            <td>N/A</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Action on Deletion</th>
+              <th>Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Category"><strong>Firebase Authentication account</strong> (UID, email, display name, Google/GitHub sign-in link)</td>
+              <td data-label="Action on Deletion">Permanently deleted</td>
+              <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
+            </tr>
+            <tr>
+              <td data-label="Category"><strong>Cloud Firestore profile</strong> (<code>users/{uid}</code>: name, email, optional university/school)</td>
+              <td data-label="Action on Deletion">Permanently deleted</td>
+              <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
+            </tr>
+            <tr>
+              <td data-label="Category"><strong>Saved competitions &amp; tracking statuses</strong> (<code>users/{uid}/saved/*</code>)</td>
+              <td data-label="Action on Deletion">Permanently deleted</td>
+              <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
+            </tr>
+            <tr>
+              <td data-label="Category"><strong>Local device data</strong> (saved reminders, preferences, offline cache)</td>
+              <td data-label="Action on Deletion">Cleared on in-app deletion or when you uninstall Podium</td>
+              <td data-label="Timeline">Immediate</td>
+            </tr>
+            <tr>
+              <td data-label="Category"><strong>Retained personal data</strong></td>
+              <td data-label="Action on Deletion"><strong>None.</strong> No personal account or profile data is retained after deletion.</td>
+              <td data-label="Timeline">N/A</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer class="footer">
@@ -171,7 +175,7 @@
         var subject = encodeURIComponent('Podium Account Deletion Request');
         var body = encodeURIComponent(buildMessage());
         window.location.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + body;
-        statusEl.textContent = 'Opening your email app addressed to ' + supportEmail + '. If no email app opens, click "Copy Request Text" and email it from your account address.';
+        statusEl.textContent = 'Opening your email app addressed to ' + supportEmail + '. If no email app opens, tap "Copy Request Text" and email it from your account address.';
       });
 
       copyBtn.addEventListener('click', function () {

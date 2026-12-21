@@ -32,26 +32,39 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "DM Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 .container {
+  width: 100%;
   max-width: 780px;
   margin: 0 auto;
-  padding: 36px 20px 64px;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .brand-header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand-header > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .logo-mark {
@@ -79,7 +92,7 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 28px;
+  font-size: clamp(22px, 6vw, 28px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -87,26 +100,34 @@ body {
 
 .subtitle {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--muted);
+  overflow-wrap: break-word;
 }
 
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
   text-decoration: none;
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--hair);
-  padding: 7px 14px;
+  padding: 8px 14px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nav a.active {
@@ -118,9 +139,9 @@ body {
 .card {
   background: var(--panel);
   border: 1px solid var(--hair);
-  border-radius: 20px;
-  padding: 24px;
-  margin-bottom: 18px;
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
 }
 
 h1, h2, h3 {
@@ -129,8 +150,8 @@ h1, h2, h3 {
 }
 
 h2 {
-  margin: 0 0 12px;
-  font-size: 20px;
+  margin: 0 0 10px;
+  font-size: 19px;
 }
 
 h3 {
@@ -138,8 +159,13 @@ h3 {
   font-size: 16px;
 }
 
+p, li, td, th {
+  overflow-wrap: break-word;
+}
+
 p {
   margin: 0 0 12px;
+  font-size: 15px;
 }
 
 p:last-child {
@@ -148,29 +174,33 @@ p:last-child {
 
 ul, ol {
   margin: 0 0 12px;
-  padding-left: 22px;
+  padding-left: 20px;
+  font-size: 15px;
 }
 
 li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 a {
   color: inherit;
+  overflow-wrap: anywhere;
 }
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.9em;
+  font-size: 0.86em;
   background: var(--soft);
   padding: 2px 6px;
   border-radius: 6px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .meta-line {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--muted);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .link-grid {
@@ -186,6 +216,8 @@ code {
   border: 1px solid var(--hair);
   border-radius: 14px;
   padding: 16px;
+  min-height: 56px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .policy-link strong {
@@ -200,10 +232,16 @@ code {
   color: var(--muted);
 }
 
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 12px 0;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 12px 0;
   font-size: 14px;
 }
 
@@ -223,7 +261,7 @@ th {
   background: var(--danger-bg);
   border: 1px solid var(--danger-border);
   border-radius: 14px;
-  padding: 14px 16px;
+  padding: 14px;
   margin: 14px 0;
   font-size: 14px;
 }
@@ -245,18 +283,33 @@ label {
 
 input, select, textarea {
   width: 100%;
+  min-height: 44px;
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--hair);
   border-radius: 12px;
   padding: 11px 12px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select {
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+textarea {
+  resize: vertical;
 }
 
 .button-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
   margin-top: 14px;
 }
@@ -265,6 +318,8 @@ input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-height: 46px;
   padding: 11px 18px;
   border-radius: 12px;
   border: 1px solid var(--hair);
@@ -274,7 +329,9 @@ input, select, textarea {
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
+  text-align: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-primary {
@@ -290,8 +347,96 @@ input, select, textarea {
 }
 
 .footer {
-  margin-top: 28px;
-  font-size: 14px;
+  margin-top: 24px;
+  font-size: 13.5px;
   color: var(--muted);
   text-align: center;
+}
+
+/* Mobile stacked card-tables: zero horizontal scrolling on phones */
+@media (max-width: 640px) {
+  .nav a {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  table, tbody {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  tbody tr {
+    display: block;
+    background: var(--soft);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  tbody td {
+    display: block;
+    width: 100%;
+    padding: 0 0 8px;
+    border-bottom: none;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  tbody td:last-child {
+    padding-bottom: 0;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+}
+
+@media (min-width: 641px) {
+  .container {
+    padding: 36px 20px 64px;
+  }
+
+  .card {
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+
+  .button-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    width: auto;
+  }
 }

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Podium</title>
+  <meta name="description" content="Privacy Policy for the Podium mobile and web application (lk.podium.mobile) by Insomnia Core.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="brand-header">
+      <div class="logo-mark" aria-hidden="true">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+      </div>
+      <div>
+        <h1 class="brand-title">Privacy Policy</h1>
+        <p class="subtitle">Podium (<code>lk.podium.mobile</code>) · Insomnia Core</p>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Policy navigation">
+      <a href="index.html">Overview</a>
+      <a class="active" href="privacy.html">Privacy Policy</a>
+      <a href="account-deletion.html">Account Deletion</a>
+    </nav>
+
+    <p class="meta-line"><strong>Effective date:</strong> December 21, 2026 &middot; <strong>Developer:</strong> Insomnia Core</p>
+
+    <section class="card">
+      <h2>1. Overview</h2>
+      <p>
+        This Privacy Policy explains how <strong>Insomnia Core</strong> ("we", "our", or "us") collects, uses, stores, and deletes information when you use the <strong>Podium</strong> mobile application (Android package <code>lk.podium.mobile</code>, iOS bundle <code>lk.podium.mobile</code>) and companion web services ("Podium").
+      </p>
+      <p>
+        You can browse competitions, organizations, and schedules in Podium without creating an account. Creating an account is optional and is only required to sync saved competitions, tracking statuses, calendar dates, and reminders across devices.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Information We Collect</h2>
+      <h3>A. Information You Provide (Optional Account Features)</h3>
+      <p>If you choose to sign in or create an account using Email/Password, Google Sign-In, or GitHub Sign-In, we collect and store:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Details</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name</strong></td>
+            <td>Full name or display name provided during registration or from your Google/GitHub sign-in profile.</td>
+            <td>Account management and displaying your profile in Podium.</td>
+          </tr>
+          <tr>
+            <td><strong>Email address</strong></td>
+            <td>Your email address used to authenticate your account.</td>
+            <td>Authentication, account management, and responding to support or deletion requests.</td>
+          </tr>
+          <tr>
+            <td><strong>User ID</strong></td>
+            <td>Unique Firebase Authentication user identifier (<code>uid</code>).</td>
+            <td>Linking your saved competitions and profile securely to your account.</td>
+          </tr>
+          <tr>
+            <td><strong>University or school (optional)</strong></td>
+            <td>Optional institution name you may enter during email sign-up.</td>
+            <td>Personalizing your Podium profile.</td>
+          </tr>
+          <tr>
+            <td><strong>Saved competitions</strong></td>
+            <td>Competitions you bookmark and their tracking status (e.g., Interested, Registered, Submitted) and optional notes.</td>
+            <td>Syncing My Podium and your competition Calendar across your devices.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. Information Stored Locally on Your Device Only</h3>
+      <ul>
+        <li><strong>Discovery preferences:</strong> Topics, eligibility level, and format selections used to personalize the <em>For You</em> feed.</li>
+        <li><strong>App settings &amp; offline cache:</strong> Theme appearance (System/Light/Dark), list/card layout, and cached competition catalogs so Podium works offline.</li>
+        <li><strong>Local notification schedules:</strong> If you enable <em>Reminders</em>, Podium schedules local on-device notifications for registration openings and deadlines of your saved competitions. We do not collect remote push notification tokens for marketing or tracking.</li>
+      </ul>
+
+      <h3>C. Information We Do <em>Not</em> Collect</h3>
+      <p>
+        Podium does <strong>not</strong> display advertisements, does <strong>not</strong> collect or use the Google Advertising ID, does <strong>not</strong> include third-party ad networks or behavioral tracking SDKs, and does <strong>not</strong> access your contacts, camera, microphone, SMS, call logs, or precise GPS location.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. How We Use Your Information</h2>
+      <ul>
+        <li>To authenticate your account and keep you signed in securely.</li>
+        <li>To sync your saved competitions, tracking status, and deadlines across mobile and web.</li>
+        <li>To display competition catalogs, organization directories, and offline bundled photography.</li>
+        <li>To respond to support inquiries and process account deletion requests.</li>
+      </ul>
+      <p>We <strong>never sell, rent, or trade</strong> your personal information to third parties.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Third-Party Services &amp; Infrastructure</h2>
+      <p>Podium relies on the following trusted infrastructure providers solely to operate app functionality:</p>
+      <ul>
+        <li><strong>Google Firebase Authentication &amp; Cloud Firestore (Google LLC):</strong> Manages user sign-in credentials and stores your profile (<code>users/{uid}</code>), saved competitions (<code>users/{uid}/saved/*</code>), and the public competition catalog.</li>
+        <li><strong>Google Sign-In / Android Credential Manager &amp; GitHub OAuth:</strong> Used only when you explicitly choose <em>Continue with Google</em> or <em>Continue with GitHub</em>.</li>
+        <li><strong>Render (Podium API):</strong> Serves public competition listings, organizations, and platform metadata over HTTPS.</li>
+      </ul>
+      <p>
+        Competition listings include links to official organizer registration pages. When you open an external link, your device browser leaves Podium and that external website's own privacy policy applies.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Data Security</h2>
+      <ul>
+        <li>All data transmitted between Podium and our backend or Firebase servers is encrypted in transit using HTTPS/TLS.</li>
+        <li>Cloud Firestore security rules enforce strict per-user isolation so only an authenticated user can read, update, or delete their own profile and saved competition documents.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6. Data Retention &amp; Account Deletion</h2>
+      <p>
+        We retain your account profile and saved competitions only while your account remains active. You can permanently delete your account and all associated data at any time:
+      </p>
+      <ul>
+        <li><strong>In the app:</strong> Open <strong>More &rarr; Delete account</strong> and confirm permanent deletion.</li>
+        <li><strong>From the web:</strong> Visit our <a href="account-deletion.html">Account &amp; Data Deletion page</a> to submit a deletion request even if you have uninstalled Podium.</li>
+      </ul>
+      <p>
+        Once deleted, your Firebase Authentication account, Firestore profile, and saved competition records are permanently removed with no retained personal copies.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Children's Privacy</h2>
+      <p>
+        Podium is intended for students aged 13 and older, university undergraduates, graduates, and technology builders. We do not knowingly collect personal information from children under 13 years of age. If you believe a child under 13 has provided personal data, please contact us immediately so we can delete it.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. Any updates will be posted on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy or your personal data, contact <strong>Insomnia Core</strong> at:
+      </p>
+      <p>
+        <strong>Email:</strong> <a href="mailto:dnethmiraliyanage@gmail.com">dnethmiraliyanage@gmail.com</a><br>
+        <strong>App:</strong> Podium (<code>lk.podium.mobile</code>)
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Insomnia Core &middot; <a href="account-deletion.html">Account &amp; Data Deletion Policy</a></p>
+    </footer>
+  </main>
+</body>
+</html>

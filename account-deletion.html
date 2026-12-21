@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account &amp; Data Deletion — Podium</title>
+  <meta name="description" content="How to permanently delete your Podium (lk.podium.mobile) account and all associated data in-app or from the web.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="brand-header">
+      <div class="logo-mark" aria-hidden="true">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+      </div>
+      <div>
+        <h1 class="brand-title">Account &amp; Data Deletion</h1>
+        <p class="subtitle">Podium (<code>lk.podium.mobile</code>) · Insomnia Core</p>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Policy navigation">
+      <a href="index.html">Overview</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a class="active" href="account-deletion.html">Account Deletion</a>
+    </nav>
+
+    <p class="meta-line"><strong>Effective date:</strong> December 21, 2026 &middot; <strong>Developer:</strong> Insomnia Core</p>
+
+    <section class="card">
+      <h2>Option 1: Delete Instantly Inside the Podium App (Fastest)</h2>
+      <p>If you currently have <strong>Podium</strong> installed on your phone, you can permanently delete your account and all cloud data immediately:</p>
+      <ol>
+        <li>Open the <strong>Podium</strong> app and sign in to the account you want to remove.</li>
+        <li>Tap the <strong>More</strong> tab in the bottom navigation bar.</li>
+        <li>Scroll to the bottom and tap <strong>Delete account</strong>.</li>
+        <li>Read the confirmation prompt and confirm permanent deletion.</li>
+      </ol>
+      <p>
+        For security, if your last sign-in was more than a few minutes ago, Podium may ask you to confirm your password or sign in again before deleting your account.
+      </p>
+      <div class="callout">
+        <strong>Permanent action:</strong> Deleting your account permanently erases your account and data—it does not merely deactivate or freeze your account. This action cannot be undone.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Option 2: Request Account Deletion From the Web (No App Required)</h2>
+      <p>
+        If you have already uninstalled Podium or cannot sign in, you can request permanent deletion of your Podium account and associated data directly from this page. We process verified web deletion requests within <strong>7 business days</strong> and send a confirmation email when complete.
+      </p>
+
+      <form id="deletion-form">
+        <div class="form-group">
+          <label for="email">Email address linked to your Podium account</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="provider">How did you sign in to Podium?</label>
+          <select id="provider" name="provider">
+            <option value="Email and password">Email and password</option>
+            <option value="Google Sign-In">Google Sign-In</option>
+            <option value="GitHub Sign-In">GitHub Sign-In</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="scope">What would you like deleted?</label>
+          <select id="scope" name="scope">
+            <option value="Delete my entire Podium account and all associated data">Delete my entire Podium account and all associated data</option>
+            <option value="Delete only my saved competitions and profile details (keep account)">Delete only my saved competitions and profile details (keep account)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional notes (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Optional details to help locate your account"></textarea>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="btn btn-primary">Open Deletion Request Email</button>
+          <button type="button" id="copy-btn" class="btn">Copy Request Text</button>
+        </div>
+        <p id="status" class="status-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <p style="margin-top: 14px; font-size: 14px; color: var(--muted);">
+        You can also email us directly from the email address registered to your Podium account at
+        <a href="mailto:dnethmiraliyanage@gmail.com?subject=Podium%20Account%20Deletion%20Request">dnethmiraliyanage@gmail.com</a>
+        with the subject line <code>Podium Account Deletion Request</code>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>What Data Is Deleted vs. Retained</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Action on Deletion</th>
+            <th>Timeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Firebase Authentication account</strong> (UID, email, display name, Google/GitHub sign-in link)</td>
+            <td>Permanently deleted</td>
+            <td>Immediate (in-app) / within 7 business days (web request)</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Firestore profile</strong> (<code>users/{uid}</code>: name, email, optional university/school)</td>
+            <td>Permanently deleted</td>
+            <td>Immediate (in-app) / within 7 business days (web request)</td>
+          </tr>
+          <tr>
+            <td><strong>Saved competitions &amp; tracking statuses</strong> (<code>users/{uid}/saved/*</code>)</td>
+            <td>Permanently deleted</td>
+            <td>Immediate (in-app) / within 7 business days (web request)</td>
+          </tr>
+          <tr>
+            <td><strong>Local device data</strong> (saved reminders, preferences, offline cache)</td>
+            <td>Cleared on in-app deletion or when you uninstall Podium</td>
+            <td>Immediate</td>
+          </tr>
+          <tr>
+            <td><strong>Retained personal data</strong></td>
+            <td><strong>None.</strong> No personal account or profile data is retained after deletion.</td>
+            <td>N/A</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Insomnia Core &middot; <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var supportEmail = 'dnethmiraliyanage@gmail.com';
+      var form = document.getElementById('deletion-form');
+      var copyBtn = document.getElementById('copy-btn');
+      var statusEl = document.getElementById('status');
+
+      function buildMessage() {
+        var email = document.getElementById('email').value.trim();
+        var provider = document.getElementById('provider').value;
+        var scope = document.getElementById('scope').value;
+        var notes = document.getElementById('notes').value.trim();
+        var lines = [
+          'Hello Insomnia Core team,',
+          '',
+          'Please process the following data deletion request for Podium (lk.podium.mobile):',
+          '',
+          '- Account email: ' + (email || '[Enter your account email]'),
+          '- Sign-in provider: ' + provider,
+          '- Request: ' + scope,
+        ];
+        if (notes) lines.push('- Notes: ' + notes);
+        lines.push('', 'Thank you.');
+        return lines.join('\n');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var subject = encodeURIComponent('Podium Account Deletion Request');
+        var body = encodeURIComponent(buildMessage());
+        window.location.href = 'mailto:' + supportEmail + '?subject=' + subject + '&body=' + body;
+        statusEl.textContent = 'Opening your email app addressed to ' + supportEmail + '. If no email app opens, click "Copy Request Text" and email it from your account address.';
+      });
+
+      copyBtn.addEventListener('click', function () {
+        var text = 'To: ' + supportEmail + '\nSubject: Podium Account Deletion Request\n\n' + buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = 'Request text copied. Send it to ' + supportEmail + ' from your registered account email.';
+          }, function () {
+            statusEl.textContent = 'Please email ' + supportEmail + ' with subject "Podium Account Deletion Request".';
+          });
+        } else {
+          statusEl.textContent = 'Please email ' + supportEmail + ' with subject "Podium Account Deletion Request".';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -29,11 +29,11 @@
       <a class="active" href="account-deletion.html">Account Deletion</a>
     </nav>
 
-    <p class="meta-line"><strong>Effective date:</strong> December 21, 2026 &middot; <strong>Developer:</strong> Insomnia Core</p>
+    <p class="meta-line"><strong>Effective date:</strong> December 26, 2026 &middot; <strong>Developer:</strong> Insomnia Core</p>
 
     <section class="card">
       <h2>Option 1: Delete Instantly Inside the Podium App (Fastest)</h2>
-      <p>If you currently have <strong>Podium</strong> installed on your phone, you can permanently delete your account and all cloud data immediately:</p>
+      <p>If you currently have <strong>Podium</strong> installed on your Android or iOS device, you can permanently delete your account and all cloud data immediately:</p>
       <ol>
         <li>Open the <strong>Podium</strong> app and sign in to the account you want to remove.</li>
         <li>Tap the <strong>More</strong> tab in the bottom navigation bar.</li>
@@ -41,10 +41,10 @@
         <li>Read the confirmation prompt and confirm permanent deletion.</li>
       </ol>
       <p>
-        For security, if your last sign-in was more than a few minutes ago, Podium may ask you to confirm your password or sign in again before deleting your account.
+        For your protection, Podium reauthenticates your session (confirming your password or Google/GitHub sign-in) <em>before</em> deleting anything. Your Firebase Authentication identity is removed first, which atomically triggers our server cleanup so a cancelled or failed sign-in check never leaves a half-deleted account.
       </p>
       <div class="callout">
-        <strong>Permanent action:</strong> Deleting your account permanently erases your account and data—it does not merely deactivate or freeze your account. This action cannot be undone.
+        <strong>Permanent action:</strong> Deleting your account permanently erases your account and personal cloud data&mdash;it does not merely deactivate or freeze your account. This action cannot be undone.
       </div>
     </section>
 
@@ -74,7 +74,7 @@
           <label for="scope">What would you like deleted?</label>
           <select id="scope" name="scope">
             <option value="Delete my entire Podium account and all associated data">Delete my entire Podium account and all associated data</option>
-            <option value="Delete only my saved competitions and profile details (keep account)">Delete only my saved competitions and profile details (keep account)</option>
+            <option value="Delete only my saved competitions, achievements, and profile details (keep account)">Delete only my saved competitions, achievements, and profile details (keep account)</option>
           </select>
         </div>
 
@@ -111,28 +111,33 @@
           <tbody>
             <tr>
               <td data-label="Category"><strong>Firebase Authentication account</strong> (UID, email, display name, Google/GitHub sign-in link)</td>
-              <td data-label="Action on Deletion">Permanently deleted</td>
+              <td data-label="Action on Deletion">Permanently deleted first</td>
               <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
             </tr>
             <tr>
-              <td data-label="Category"><strong>Cloud Firestore profile</strong> (<code>users/{uid}</code>: name, email, optional university/school)</td>
-              <td data-label="Action on Deletion">Permanently deleted</td>
+              <td data-label="Category"><strong>Cloud Firestore profile &amp; achievements</strong> (<code>users/{uid}</code>: name, email, institution, avatar, skills, private teammate contact, logged achievements)</td>
+              <td data-label="Action on Deletion">Permanently deleted automatically via server Auth trigger</td>
               <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
             </tr>
             <tr>
               <td data-label="Category"><strong>Saved competitions &amp; tracking statuses</strong> (<code>users/{uid}/saved/*</code>)</td>
-              <td data-label="Action on Deletion">Permanently deleted</td>
+              <td data-label="Action on Deletion">Permanently deleted automatically</td>
               <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
             </tr>
             <tr>
-              <td data-label="Category"><strong>Local device data</strong> (saved reminders, preferences, offline cache)</td>
+              <td data-label="Category"><strong>Teams, invite codes, logos &amp; push tokens</strong> (rosters, pending requests/invites, <code>teamSeats</code>, <code>teamAccounts</code>, <code>teamCodes</code>, <code>teamPushTokens</code>, <code>teamPushQueue</code>, <code>teamRateLimits</code>, and disbanded team logos in Firebase Storage)</td>
+              <td data-label="Action on Deletion">Removed from all rosters (next teammate promoted or empty team disbanded with Storage logo deleted); personal codes, inbox, tokens, and queues permanently deleted</td>
+              <td data-label="Timeline">Immediate (in-app) / within 7 business days (web request)</td>
+            </tr>
+            <tr>
+              <td data-label="Category"><strong>Local device data</strong> (scheduled reminders, discovery preferences, offline cache)</td>
               <td data-label="Action on Deletion">Cleared on in-app deletion or when you uninstall Podium</td>
               <td data-label="Timeline">Immediate</td>
             </tr>
             <tr>
-              <td data-label="Category"><strong>Retained personal data</strong></td>
-              <td data-label="Action on Deletion"><strong>None.</strong> No personal account or profile data is retained after deletion.</td>
-              <td data-label="Timeline">N/A</td>
+              <td data-label="Category"><strong>Limited non-account residual records</strong></td>
+              <td data-label="Action on Deletion">Historical team activity notifications already delivered to another teammate's inbox may keep your prior display name; public competition URLs you submitted that were already verified and added to the public catalog remain as public competition listings with no personal profile attached; anonymized crash logs in Firebase Crashlytics automatically expire after 90 days.</td>
+              <td data-label="Timeline">Auto-expires (Crashlytics: 90 days)</td>
             </tr>
           </tbody>
         </table>

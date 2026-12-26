@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
   <title>Privacy Policy — Podium</title>
-  <meta name="description" content="Privacy Policy for the Podium mobile and web application (lk.podium.mobile) by Insomnia Core.">
+  <meta name="description" content="Privacy Policy for the Podium mobile application (lk.podium.mobile) by Insomnia Core.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,22 +29,22 @@
       <a href="account-deletion.html">Account Deletion</a>
     </nav>
 
-    <p class="meta-line"><strong>Effective date:</strong> December 21, 2026 &middot; <strong>Developer:</strong> Insomnia Core</p>
+    <p class="meta-line"><strong>Effective date:</strong> December 26, 2026 &middot; <strong>Developer:</strong> Insomnia Core</p>
 
     <section class="card">
       <h2>1. Overview</h2>
       <p>
-        This Privacy Policy explains how <strong>Insomnia Core</strong> ("we", "our", or "us") collects, uses, stores, and deletes information when you use the <strong>Podium</strong> mobile application (Android package <code>lk.podium.mobile</code>, iOS bundle <code>lk.podium.mobile</code>) and companion web services ("Podium").
+        This Privacy Policy explains how <strong>Insomnia Core</strong> ("we", "our", or "us") collects, uses, stores, and deletes information when you use the <strong>Podium</strong> mobile application (Android package <code>lk.podium.mobile</code>, iOS bundle <code>lk.podium.mobile</code>) and its Firebase backend services ("Podium").
       </p>
       <p>
-        You can browse competitions, organizations, and schedules in Podium without creating an account. Creating an account is optional and is only required to sync saved competitions, tracking statuses, and calendar dates across devices, and to enable local on-device reminders for your saved competitions.
+        You can browse competitions, organizations, public team rosters, and schedules in Podium without creating an account. Creating an account is optional and is required to sync saved competitions and Podium achievements across devices, form or join competition teams, receive transactional team notifications, or suggest missing competitions. Saved competitions sync across your devices; competition deadline reminders are scheduled locally on each device.
       </p>
     </section>
 
     <section class="card">
       <h2>2. Information We Collect</h2>
-      <h3>A. Information You Provide (Optional Account Features)</h3>
-      <p>If you choose to sign in or create an account using Email/Password, Google Sign-In, or GitHub Sign-In, we collect and store:</p>
+      <h3>A. Information You Provide (Optional Account &amp; Feature Data)</h3>
+      <p>If you choose to sign in using Email/Password, Google Sign-In, or GitHub Sign-In, or use optional community features, we collect and store:</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -56,44 +56,61 @@
           </thead>
           <tbody>
             <tr>
-              <td data-label="Data Type"><strong>Name</strong></td>
-              <td data-label="Details">Full name or display name provided during registration or from your Google/GitHub sign-in profile.</td>
-              <td data-label="Purpose">Account management and displaying your profile in Podium.</td>
+              <td data-label="Data Type"><strong>Account identity</strong></td>
+              <td data-label="Details">Full name or display name, email address, and Firebase Authentication user identifier (<code>uid</code>).</td>
+              <td data-label="Purpose">Authentication, account management, displaying your profile/team roster name, and processing support or deletion requests.</td>
             </tr>
             <tr>
-              <td data-label="Data Type"><strong>Email address</strong></td>
-              <td data-label="Details">Your email address used to authenticate your account.</td>
-              <td data-label="Purpose">Authentication, account management, and responding to support or deletion requests.</td>
+              <td data-label="Data Type"><strong>Optional profile details</strong></td>
+              <td data-label="Details">University or school name, profile photo (compressed JPEG), and competition skill tags.</td>
+              <td data-label="Purpose">Personalizing your profile, verifying self-reported university eligibility for team events, and displaying skills to potential teammates.</td>
             </tr>
             <tr>
-              <td data-label="Data Type"><strong>User ID</strong></td>
-              <td data-label="Details">Unique Firebase Authentication user identifier (<code>uid</code>).</td>
-              <td data-label="Purpose">Linking your saved competitions and profile securely to your account.</td>
+              <td data-label="Data Type"><strong>Private teammate contact (optional)</strong></td>
+              <td data-label="Details">Optional contact handle you provide (such as WhatsApp, Discord, Telegram, phone number, or email) and optional team leader group-chat link.</td>
+              <td data-label="Purpose">Helping accepted teammates coordinate after forming a team. Hidden from guests, search, and pending applicants; projected by our server <strong>only to accepted members of the same team</strong>.</td>
             </tr>
             <tr>
-              <td data-label="Data Type"><strong>University or school (optional)</strong></td>
-              <td data-label="Details">Optional institution name you may enter during email sign-up.</td>
-              <td data-label="Purpose">Personalizing your Podium profile.</td>
+              <td data-label="Data Type"><strong>Saved competitions &amp; achievements</strong></td>
+              <td data-label="Details">Competitions you bookmark, tracking status (Interested, Registered, Competed), and competition finishes/achievements you choose to log (placement, year, team name, notes, optional certificate link).</td>
+              <td data-label="Purpose">Syncing My Podium, your competition Calendar, and your Podium Achievements showcase across devices.</td>
             </tr>
             <tr>
-              <td data-label="Data Type"><strong>Saved competitions</strong></td>
-              <td data-label="Details">Competitions you bookmark and their tracking status (e.g., Interested, Registered, Submitted) and optional notes.</td>
-              <td data-label="Purpose">Syncing My Podium and your competition Calendar across your devices.</td>
+              <td data-label="Data Type"><strong>Teams &amp; team logos</strong></td>
+              <td data-label="Details">Team name, optional compressed team logo stored in Firebase Storage, skill requirements, join requests, invite codes, clickable invite link tokens, and team activity messages.</td>
+              <td data-label="Purpose">Operating competition team formation, roster management, and invite workflows on Android and iOS.</td>
+            </tr>
+            <tr>
+              <td data-label="Data Type"><strong>Push notification tokens &amp; time zone</strong></td>
+              <td data-label="Details">Device FCM or Expo push notification token, platform (Android/iOS), and your device's IANA time zone (e.g., <code>Asia/Colombo</code>) when Team notifications are enabled.</td>
+              <td data-label="Purpose">Delivering transactional team notifications (invites, join requests, approvals, leadership handoffs) strictly during daytime hours (08:00&ndash;19:59 local time). Nighttime team alerts are queued until the next morning. Never used for ads or marketing.</td>
+            </tr>
+            <tr>
+              <td data-label="Data Type"><strong>Competition submissions (optional)</strong></td>
+              <td data-label="Details">Official competition URL, optional name, organizer, region, and notes you submit via <em>Suggest a competition</em>.</td>
+              <td data-label="Purpose">Automatically checking whether a missing competition page is live and adding verified events to Podium's public discovery pipeline, and showing you submission status.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3>B. Information Stored Locally on Your Device Only</h3>
+      <h3>B. Diagnostics &amp; Abuse-Prevention Data (Automatic)</h3>
+      <ul>
+        <li><strong>Crash diagnostics (Firebase Crashlytics):</strong> If Podium crashes or encounters an unhandled error, Firebase Crashlytics collects crash stack traces, app version, device model, OS version, and non-advertising diagnostic state solely to diagnose and fix stability issues.</li>
+        <li><strong>App integrity &amp; abuse protection (Firebase App Check &amp; rate limiting):</strong> Podium uses platform attestation (Google Play Integrity on Android and Apple App Attest on iOS) alongside per-account server rate limits to ensure backend Cloud Functions only serve genuine copies of Podium and remain protected against automated abuse.</li>
+      </ul>
+
+      <h3>C. Information Stored Locally on Your Device Only</h3>
       <ul>
         <li><strong>Discovery preferences:</strong> Topics, eligibility level, and format selections used to personalize the <em>For You</em> feed.</li>
         <li><strong>App settings &amp; offline cache:</strong> Theme appearance (System/Light/Dark), list/card layout, and cached competition catalogs so Podium works offline.</li>
-        <li><strong>Local notification schedules:</strong> If you enable <em>Reminders</em>, each device schedules local on-device notifications for registration openings and deadlines of your saved competitions. We do not collect remote push notification tokens for marketing or tracking.</li>
+        <li><strong>Local competition reminders:</strong> If you enable saved or catalog competition reminders, each device schedules local on-device notifications for registration openings and deadlines, automatically clamped to daytime hours (08:00&ndash;19:59 local time).</li>
+        <li><strong>Native calendar handoff:</strong> When you tap <em>Add to Calendar</em>, Podium opens your native calendar app (Google Calendar on Android or Apple Calendar on iOS) pre-filled with the event details. Podium does not request permission to read or scan your calendar.</li>
       </ul>
 
-      <h3>C. Information We Do <em>Not</em> Collect</h3>
+      <h3>D. Information We Do <em>Not</em> Collect</h3>
       <p>
-        Podium does <strong>not</strong> display advertisements, does <strong>not</strong> collect or use the Google Advertising ID, does <strong>not</strong> include third-party ad networks or behavioral tracking SDKs, and does <strong>not</strong> access your contacts, camera, microphone, SMS, call logs, or precise GPS location.
+        Podium does <strong>not</strong> display advertisements, does <strong>not</strong> collect or use the Google Advertising ID or Apple IDFA, does <strong>not</strong> include third-party ad networks or behavioral analytics/tracking SDKs, and does <strong>not</strong> access your device contacts, camera, microphone, SMS, call logs, calendar history, or precise GPS location.
       </p>
     </section>
 
@@ -101,9 +118,10 @@
       <h2>3. How We Use Your Information</h2>
       <ul>
         <li>To authenticate your account and keep you signed in securely.</li>
-        <li>To sync your saved competitions, tracking status, and deadlines across mobile and web.</li>
-        <li>To display competition catalogs, organization directories, and offline bundled photography.</li>
-        <li>To respond to support inquiries and process account deletion requests.</li>
+        <li>To sync your saved competitions, tracking status, profile, and Podium Achievements across devices.</li>
+        <li>To power team formation, clickable invite links, private teammate contact exchange, and daytime-only transactional team push notifications.</li>
+        <li>To automatically verify and index missing competitions suggested by the community.</li>
+        <li>To monitor app crashes, prevent abuse of backend services, and respond to support or account deletion requests.</li>
       </ul>
       <p>We <strong>never sell, rent, or trade</strong> your personal information to third parties.</p>
     </section>
@@ -112,34 +130,35 @@
       <h2>4. Third-Party Services &amp; Infrastructure</h2>
       <p>Podium relies on the following trusted infrastructure providers solely to operate app functionality:</p>
       <ul>
-        <li><strong>Google Firebase Authentication &amp; Cloud Firestore (Google LLC):</strong> Manages user sign-in credentials and stores your profile (<code>users/{uid}</code>), saved competitions (<code>users/{uid}/saved/*</code>), and the public competition catalog.</li>
+        <li><strong>Google Firebase (Google LLC):</strong> Firebase Authentication (sign-in), Cloud Firestore (user profiles, saved competitions, published competition catalog, and server-only team/submission records), Cloud Functions (server-side team logic, daytime push dispatch, and automated deletion cleanup), Firebase Storage (compressed team logos), Firebase Cloud Messaging (transactional team push notifications), Firebase Crashlytics (crash reporting), and Firebase App Check (device attestation).</li>
+        <li><strong>Expo Push Notification Service (650 Industries, Inc.):</strong> Used as a transactional push relay on iOS (and fallback where needed) strictly for team notifications you opt into.</li>
         <li><strong>Google Sign-In / Android Credential Manager &amp; GitHub OAuth:</strong> Used only when you explicitly choose <em>Continue with Google</em> or <em>Continue with GitHub</em>.</li>
-        <li><strong>Render (Podium API):</strong> Serves public competition listings, organizations, and platform metadata over HTTPS.</li>
       </ul>
       <p>
-        Competition listings include links to official organizer registration pages. When you open an external link, your device browser leaves Podium and that external website's own privacy policy applies.
+        Competition listings and optional team group-chat links open external organizer or messaging apps/websites. When you leave Podium, the external service's own privacy policy applies.
       </p>
     </section>
 
     <section class="card">
       <h2>5. Data Security</h2>
       <ul>
-        <li>All data transmitted between Podium and our backend or Firebase servers is encrypted in transit using HTTPS/TLS.</li>
-        <li>Cloud Firestore security rules enforce strict per-user isolation so only an authenticated user can read, update, or delete their own profile and saved competition documents.</li>
+        <li>All data transmitted between Podium and Firebase servers is encrypted in transit using HTTPS/TLS.</li>
+        <li>Cloud Firestore security rules enforce strict owner-only access to <code>users/{uid}</code> and <code>users/{uid}/saved/*</code>, while denying all direct client access to server-managed team, push token, rate-limit, and submission collections.</li>
+        <li>Private teammate contacts and team group-chat links are enforced server-side and omitted from all public and non-member API responses.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>6. Data Retention &amp; Account Deletion</h2>
       <p>
-        We retain your account profile and saved competitions only while your account remains active. You can permanently delete your account and all associated data at any time:
+        We retain your account profile, saved competitions, team memberships, and push tokens only while your account remains active. You can disable team push notifications at any time in <strong>More &rarr; Team invites &amp; updates</strong>, and you can permanently delete your account and all associated data at any time:
       </p>
       <ul>
-        <li><strong>In the app:</strong> Open <strong>More &rarr; Delete account</strong> and confirm permanent deletion.</li>
+        <li><strong>In the app:</strong> Open <strong>More &rarr; Delete account</strong>, complete security reauthentication, and confirm permanent deletion.</li>
         <li><strong>From the web:</strong> Visit our <a href="account-deletion.html">Account &amp; Data Deletion page</a> to submit a deletion request even if you have uninstalled Podium.</li>
       </ul>
       <p>
-        Once deleted, your Firebase Authentication account, Firestore profile, and saved competition records are permanently removed with no retained personal copies.
+        Deleting your account removes your Firebase Authentication identity first and triggers our automated server cleanup (<code>eraseTeamAccount</code>) to permanently delete your Firestore profile, saved competitions, achievements, private teammate contact, team seats, invite code, activity inbox, push notification tokens, queued notifications, rate-limit counters, and orphaned team logos from Firebase Storage.
       </p>
     </section>
 
